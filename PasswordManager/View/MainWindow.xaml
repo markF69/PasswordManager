@@ -4,9 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PasswordManager"
+        xmlns:vm="clr-namespace:PasswordManager.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="191" Width="291">
+    <Window.DataContext>
+        <vm:MainWindowViewModel/>
+    </Window.DataContext>
     <Grid>
-
+        <Button Content="Registracija
+                " HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Top" Width="95" Height="34" FontSize="18" Command="{Binding RegistracijaCommand}"/>
+        <Button Content="    Log in
+                " HorizontalAlignment="Center" Margin="0,94,0,0" VerticalAlignment="Top" Width="95" Height="34" FontSize="18"/>
     </Grid>
 </Window>
