@@ -6,12 +6,12 @@ using PasswordManager.View;
 
 namespace PasswordManager.ViewModel
 {
-    class MainWindowViewModel
+    public class MainWindowViewModel
     {
-        public ICommand RegistracijaCommand { get; }
+        public ICommand RegisterCommand { get; }
         public MainWindowViewModel()
         {
-            RegistracijaCommand = new RelayCommand(Registracija);
+            RegisterCommand = new RelayCommand(Registracija);
         }
         private void Registracija()
         {

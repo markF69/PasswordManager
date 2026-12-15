@@ -3,7 +3,7 @@ using System.Windows.Input;
 
 namespace PasswordManager.ViewModel
 {
-    class RegistrationWindowViewModel : INotifyPropertyChanged
+    public class RegistrationWindowViewModel : INotifyPropertyChanged
     {
         private string username = string.Empty;
         private string password = string.Empty;
@@ -38,7 +38,7 @@ namespace PasswordManager.ViewModel
 
         public RegistrationWindowViewModel()
         {
-            RegisterCommand = new RelayCommand(() => { }); // trenutno ne radi nista
+            RegisterCommand = new RelayCommand(() => { }); // trenutno ne radi nista. treba da prebaci nekoj funkciji koja prebacuje servisu
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
