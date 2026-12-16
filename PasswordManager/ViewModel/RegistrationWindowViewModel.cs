@@ -1,3 +1,4 @@
+using PasswordManager.Service;
 using System.ComponentModel;
 using System.Windows.Input;
 
@@ -5,8 +6,8 @@ namespace PasswordManager.ViewModel
 {
     public class RegistrationWindowViewModel : INotifyPropertyChanged
     {
-        private string username = string.Empty;
-        private string password = string.Empty;
+        private string username = "";
+        private string password = "";
 
         public string Username
         {
@@ -40,6 +41,13 @@ namespace PasswordManager.ViewModel
         {
             RegisterCommand = new RelayCommand(() => { }); // trenutno ne radi nista. treba da prebaci nekoj funkciji koja prebacuje servisu
         }
+
+        private void Registration(string username, string password)
+        {
+            bool res = RegistrationService.Register(username, password);
+        }
+
+
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
