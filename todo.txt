@@ -1,3 +1,0 @@
-model/
-klasa user, entry i category za sad
-
