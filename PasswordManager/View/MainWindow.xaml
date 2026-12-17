@@ -21,7 +21,7 @@
         <TextBlock Grid.Row="0" Text="Password Manager" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
 
         <StackPanel Grid.Row="1" VerticalAlignment="Center">
-            <Button Content="Register" Width="200" Height="40" FontSize="16" Margin="0,0,0,15" Command="{Binding RegistracijaCommand}"/>
+            <Button Content="Register" Width="200" Height="40" FontSize="16" Margin="0,0,0,15" Command="{Binding RegisterCommand}"/>
             <Button Content="Log in" Width="200" Height="40" FontSize="16"/>
         </StackPanel>
     </Grid>
