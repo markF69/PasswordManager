@@ -36,7 +36,9 @@
                     </PasswordBox.RenderTransform>
                 </PasswordBox>
             </StackPanel>
-            <Button Content="Register" Width="200" Height="40" FontSize="16" Command="{Binding RegisterCommand}"/>
+            <Button Content="Register" Width="200" Height="40" FontSize="16"
+                    Command="{Binding RegisterCommand}"
+                    CommandParameter="{Binding ElementName=PasswordBox}"/>
         </StackPanel>
     </Grid>
 </Window>

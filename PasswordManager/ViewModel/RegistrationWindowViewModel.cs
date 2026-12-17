@@ -1,5 +1,6 @@
 using PasswordManager.Service;
 using System.ComponentModel;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace PasswordManager.ViewModel
@@ -39,12 +40,12 @@ namespace PasswordManager.ViewModel
 
         public RegistrationWindowViewModel()
         {
-            RegisterCommand = new RelayCommand(() => { }); // trenutno ne radi nista. treba da prebaci nekoj funkciji koja prebacuje servisu
+            RegisterCommand = new RelayCommand(parameter => Registration(Username, ((PasswordBox)parameter).Password));
         }
 
         private void Registration(string username, string password)
         {
-            bool res = RegistrationService.Register(username, password);
+            (bool, string?) res = RegistrationService.Register(username, password);
         }
 
 
