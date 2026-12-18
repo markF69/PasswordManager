@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PasswordManager.Model;
 
 namespace PasswordManager.Data
@@ -15,7 +13,7 @@ namespace PasswordManager.Data
 
         public PasswordManagerDbContext()
         {
-            var folder = Environment.SpecialFolder.LocalApplicationData;
+            var folder = Environment.SpecialFolder.MyDocuments;
             var path = Environment.GetFolderPath(folder);
             DbPath = System.IO.Path.Join(path, "PasswordManager.db");
         }

@@ -40,12 +40,30 @@ namespace PasswordManager.ViewModel
 
         public RegistrationWindowViewModel()
         {
-            RegisterCommand = new RelayCommand(parameter => Registration(Username, ((PasswordBox)parameter).Password));
+            RegisterCommand = new RelayCommand(parameter => Registration(Username, (PasswordBox)parameter));
         }
 
-        private void Registration(string username, string password)
+        private void Registration(string username, PasswordBox passwordBox)
         {
-            (bool, string?) res = RegistrationService.Register(username, password);
+            var (result, message) = RegistrationService.Register(username, passwordBox.Password);
+            if (result == true) {
+                System.Windows.MessageBox.Show("Registration successful");
+                System.Windows.Window.GetWindow(passwordBox)?.Close(); 
+            }
+            else if (result == false)
+            {
+                if (message == null)
+                {
+                    System.Windows.MessageBox.Show("Registration failed"); // default poruka ako iz nekog razloga ne spada u moje case-ove
+                }
+                else
+                {
+                    System.Windows.MessageBox.Show(message);
+                }
+
+                Username = "";
+                passwordBox.Clear();
+            }
         }
 
 

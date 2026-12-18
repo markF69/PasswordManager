@@ -37,7 +37,7 @@ namespace PasswordManager.Service
 
         private static bool PassCheck(string? password)
         {
-            if (password == null || password.Length < 8)
+            if (password == null || password.Length < 8 || password.Length > 32)
             {
                 return false;
             }

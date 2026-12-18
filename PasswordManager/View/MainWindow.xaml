@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:PasswordManager"
         xmlns:vm="clr-namespace:PasswordManager.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="250" Width="320"
+        Title="MainWindow" Height="250" Width="350"
         WindowStartupLocation="CenterScreen">
     <Window.DataContext>
         <vm:MainWindowViewModel/>

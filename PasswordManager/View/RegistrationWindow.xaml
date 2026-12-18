@@ -6,7 +6,7 @@
         xmlns:vm="clr-namespace:PasswordManager.ViewModel"
         xmlns:local="clr-namespace:PasswordManager.View"
         mc:Ignorable="d"
-        Title="Registracija" Height="250" Width="320"
+        Title="Registracija" Height="250" Width="350"
         WindowStartupLocation="CenterOwner">
     <Window.DataContext>
         <vm:RegistrationWindowViewModel/>
@@ -24,8 +24,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
                 <Label Content="Password:" Width="80" VerticalAlignment="Center"/>
-                <PasswordBox x:Name="PasswordBox" Width="180
-                             " Height="25" RenderTransformOrigin="0.5,0.5">
+                <PasswordBox x:Name="PasswordBox" Width="180" Height="25" RenderTransformOrigin="0.5,0.5">
                     <PasswordBox.RenderTransform>
                         <TransformGroup>
                             <ScaleTransform/>
@@ -35,6 +34,14 @@
                         </TransformGroup>
                     </PasswordBox.RenderTransform>
                 </PasswordBox>
+                <TextBlock Text="?" FontSize="18" FontWeight="Bold" Foreground="Red"
+                           Width="24" Height="25" Margin="6,0,0,0"
+                           TextAlignment="Center" VerticalAlignment="Center" Background="Transparent">
+                    <TextBlock.ToolTip>
+                        <TextBlock Width="220" TextWrapping="Wrap"
+                                   Text="Password 8–32 characters, including at least one uppercase letter, one digit, and one special character"/>
+                    </TextBlock.ToolTip>
+                </TextBlock>
             </StackPanel>
             <Button Content="Register" Width="200" Height="40" FontSize="16"
                     Command="{Binding RegisterCommand}"
