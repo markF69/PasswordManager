@@ -22,7 +22,7 @@
 
         <StackPanel Grid.Row="1" VerticalAlignment="Center">
             <Button Content="Register" Width="200" Height="40" FontSize="16" Margin="0,0,0,15" Command="{Binding RegisterCommand}"/>
-            <Button Content="Log in" Width="200" Height="40" FontSize="16"/>
+            <Button Content="Log in" Width="200" Height="40" FontSize="16" Command="{Binding LoginCommand}"/>
         </StackPanel>
     </Grid>
 </Window>
