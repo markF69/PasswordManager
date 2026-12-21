@@ -1,16 +1,20 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows.Input;
 
 namespace PasswordManager.ViewModel
 {
     class RelayCommand : ICommand
     {
-        private readonly Action execute;
-        private readonly Func<bool> canExecute;
+        private readonly Action<object?> execute;
+        private readonly Func<bool>? canExecute;
 
-        public RelayCommand(Action execute, Func<bool> canExecute = null)
+        public RelayCommand(Action execute, Func<bool>? canExecute = null)
+        {
+            this.execute = _ => execute();
+            this.canExecute = canExecute;
+        }
+
+        public RelayCommand(Action<object?> execute, Func<bool>? canExecute = null)
         {
             this.canExecute = canExecute;
             this.execute = execute;
@@ -29,7 +33,7 @@ namespace PasswordManager.ViewModel
 
         public void Execute(object? parameter)
         {
-            execute();
+            execute(parameter);
         }
     }
 }
