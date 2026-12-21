@@ -6,8 +6,8 @@
         xmlns:vm="clr-namespace:PasswordManager.ViewModel"
         xmlns:local="clr-namespace:PasswordManager.View"
         mc:Ignorable="d"
-        Title="Registracija" Height="250" Width="350"
-        WindowStartupLocation="CenterOwner">
+        Title="Registration" Height="250" Width="350"
+        WindowStartupLocation="CenterScreen">
     <Window.DataContext>
         <vm:RegistrationWindowViewModel/>
     </Window.DataContext>
