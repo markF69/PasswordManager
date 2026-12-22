@@ -9,7 +9,7 @@
         MinHeight="420" MinWidth="700" FontSize="15"
         WindowStartupLocation="CenterScreen">
     <Window.DataContext>
-        <vm:ManagerWindowViewModel/>
+        <vm:ManagerViewModel/>
     </Window.DataContext>
 
     <Window.Resources>

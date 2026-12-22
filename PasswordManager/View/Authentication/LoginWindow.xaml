@@ -5,7 +5,7 @@
         Title="Login" Height="250" Width="350"
         WindowStartupLocation="CenterScreen">
     <Window.DataContext>
-        <vm:LoginWindowViewModel/>
+        <vm:LoginViewModel/>
     </Window.DataContext>
     <Grid Margin="20">
         <StackPanel VerticalAlignment="Top" Margin="0,30,0,0">

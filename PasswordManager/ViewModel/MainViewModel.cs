@@ -4,11 +4,11 @@ using PasswordManager.View;
 
 namespace PasswordManager.ViewModel
 {
-    public class MainWindowViewModel
+    public class MainViewModel
     {
         public ICommand RegisterCommand { get; }
         public ICommand LoginCommand { get; }
-        public MainWindowViewModel()
+        public MainViewModel()
         {
             RegisterCommand = new RelayCommand(Register);
             LoginCommand = new RelayCommand(Login);

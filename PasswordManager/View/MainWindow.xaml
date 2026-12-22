@@ -9,7 +9,7 @@
         Title="MainWindow" Height="250" Width="350"
         WindowStartupLocation="CenterScreen">
     <Window.DataContext>
-        <vm:MainWindowViewModel/>
+        <vm:MainViewModel/>
     </Window.DataContext>
     <Grid Margin="20">
         <Grid.RowDefinitions>

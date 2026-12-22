@@ -9,7 +9,7 @@
         Title="Registration" Height="250" Width="350"
         WindowStartupLocation="CenterScreen">
     <Window.DataContext>
-        <vm:RegistrationWindowViewModel/>
+        <vm:RegistrationViewModel/>
     </Window.DataContext>
     <Grid Margin="20">
         <Grid.RowDefinitions>

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PasswordManager.ViewModel
 {
-    internal class ManagerWindowViewModel
+    internal class ManagerViewModel
     {
     }
 }

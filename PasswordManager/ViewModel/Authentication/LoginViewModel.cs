@@ -1,11 +1,12 @@
-using PasswordManager.Service;
+﻿using PasswordManager.Service;
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace PasswordManager.ViewModel
 {
-    public class RegistrationWindowViewModel : INotifyPropertyChanged
+    internal class LoginViewModel : INotifyPropertyChanged
     {
         private string username = "";
         private string password = "";
@@ -36,37 +37,28 @@ namespace PasswordManager.ViewModel
             }
         }
 
-        public ICommand RegisterCommand { get; }
+        public ICommand LoginCommand { get; }
 
-        public RegistrationWindowViewModel()
+        public LoginViewModel()
         {
-            RegisterCommand = new RelayCommand(parameter => Registration(Username, (PasswordBox)parameter));
+            LoginCommand = new RelayCommand(parameter => Login(Username, (PasswordBox)parameter));
         }
 
-        private void Registration(string username, PasswordBox passwordBox)
+        private void Login(string username, PasswordBox passwordBox)
         {
-            var (result, message) = RegistrationService.Register(username, passwordBox.Password);
-            if (result == true) {
-                System.Windows.MessageBox.Show("Registration successful");
-                System.Windows.Window.GetWindow(passwordBox)?.Close(); 
-            }
-            else if (result == false)
-            {
-                if (message == null)
-                {
-                    System.Windows.MessageBox.Show("Registration failed"); // default poruka ako iz nekog razloga ne spada u moje case-ove
-                }
-                else
-                {
-                    System.Windows.MessageBox.Show(message);
-                }
+            var (result, message) = LoginService.Login(username, passwordBox.Password);
+            MessageBox.Show(message);
 
+            if (result == false)
+            {
                 Username = "";
                 passwordBox.Clear();
             }
+            else
+            {
+                Window.GetWindow(passwordBox).DialogResult = true;
+            }
         }
-
-
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -74,5 +66,6 @@ namespace PasswordManager.ViewModel
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
     }
 }
