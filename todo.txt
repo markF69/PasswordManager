@@ -1,1 +1,2 @@
-inicijalna ef core migracija
+add-pass: service logika
+nakon toga u manager da se doda da na dugme otvara prozor za dodavanje pass
