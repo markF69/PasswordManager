@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Windows;
 using System.Windows.Input;
 using PasswordManager.View;
 
@@ -9,17 +7,37 @@ namespace PasswordManager.ViewModel
     public class MainWindowViewModel
     {
         public ICommand RegisterCommand { get; }
+        public ICommand LoginCommand { get; }
         public MainWindowViewModel()
         {
-            RegisterCommand = new RelayCommand(Registracija);
+            RegisterCommand = new RelayCommand(Register);
+            LoginCommand = new RelayCommand(Login);
         }
-        private void Registracija()
+        private void Register()
         {
-            var window = new RegistrationWindow
-            {
-                DataContext = new RegistrationWindowViewModel()
-            };
+            var mainWindow = Application.Current.MainWindow;
+            var window = new RegistrationWindow();
+            mainWindow.Hide();
             window.ShowDialog();
+            mainWindow.Show();
+        }
+        private void Login()
+        {
+            var mainWindow = Application.Current.MainWindow;
+            var window = new LoginWindow();
+            mainWindow.Hide();
+
+            if (window.ShowDialog() == true)
+            {
+                var managerWindow = new ManagerWindow();
+                Application.Current.MainWindow = managerWindow;
+                managerWindow.Show();
+                mainWindow.Close();
+            }
+            else
+            {
+                mainWindow.Show();
+            }
         }
     }
 }
