@@ -1,0 +1,23 @@
+<Window x:Class="PasswordManager.View.ManagerCategoriesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manage Categories" Width="320" Height="370"
+        MinWidth="280" MinHeight="220" FontSize="15"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="20">
+        <UniformGrid DockPanel.Dock="Bottom" Columns="3" Margin="-4,12,-4,0">
+            <Button Content="Add" Height="32" FontSize="16" Margin="4,0"/>
+            <Button Content="Edit" Height="32" FontSize="16" Margin="4,0"/>
+            <Button Content="Delete" Height="32" FontSize="16" Margin="4,0"/>
+        </UniformGrid>
+        <ListBox DisplayMemberPath="Name" AutomationProperties.Name="Categories"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="8,4"/>
+                    <Setter Property="ToolTip" Value="{Binding Name}"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+    </DockPanel>
+</Window>

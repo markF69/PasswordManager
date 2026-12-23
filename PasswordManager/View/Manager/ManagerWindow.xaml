@@ -64,6 +64,16 @@
                     </TextBlock.Style>
                 </TextBlock>
             </Grid>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <Button DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets"
+                        FontSize="18" Width="40" Height="30" Margin="8,0,0,0"
+                        ToolTip="Manage categories" AutomationProperties.Name="Manage categories"
+                        Command="{Binding ManageCategoriesCommand}"/>
+                <ComboBox Height="30" VerticalContentAlignment="Center" SelectedIndex="0"
+                          AutomationProperties.Name="Filter by category">
+                    <ComboBoxItem Content="All Categories"/>
+                </ComboBox>
+            </DockPanel>
             <UniformGrid DockPanel.Dock="Bottom" Columns="3" Margin="-4,12,-4,0">
                 <Button Content="Add" Margin="4,0"/>
                 <Button Content="Edit" Margin="4,0"/>
