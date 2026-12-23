@@ -1,16 +1,20 @@
-<Window x:Class="PasswordManager.View.ManagerCategoriesWindow"
+<Window x:Class="PasswordManager.View.ManagerCategoryWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:PasswordManager.ViewModel.Manager"
         Title="Manage Categories" Width="320" Height="370"
         MinWidth="280" MinHeight="220" FontSize="15"
         WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:ManagerCategoryViewModel/>
+    </Window.DataContext>
+    
     <DockPanel Margin="20">
-        <UniformGrid DockPanel.Dock="Bottom" Columns="3" Margin="-4,12,-4,0">
-            <Button Content="Add" Height="32" FontSize="16" Margin="4,0"/>
-            <Button Content="Edit" Height="32" FontSize="16" Margin="4,0"/>
-            <Button Content="Delete" Height="32" FontSize="16" Margin="4,0"/>
+        <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="-4,12,-4,0">
+            <Button Content="Add" Command="{Binding AddCommand}" Height="32" FontSize="16" Margin="4,0"/>
+            <Button Content="Delete" Command="{Binding DeleteCommand}" Height="32" FontSize="16" Margin="4,0"/>
         </UniformGrid>
-        <ListBox DisplayMemberPath="Name" AutomationProperties.Name="Categories"
+        <ListBox ItemsSource="{Binding Categories}" DisplayMemberPath="Name"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">

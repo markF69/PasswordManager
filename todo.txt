@@ -1,1 +1,1 @@
-inicijalna ef core migracija
+refactor -> error msg box umesto obicnog (kasnije)

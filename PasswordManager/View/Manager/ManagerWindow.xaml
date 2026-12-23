@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:PasswordManager.ViewModel"
+        xmlns:model="clr-namespace:PasswordManager.Model"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
@@ -48,8 +49,7 @@
         <DockPanel Grid.ColumnSpan="2">
             <TextBlock DockPanel.Dock="Top" Text="Saved Passwords" Style="{StaticResource Heading}"/>
             <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
-                <TextBox x:Name="SearchBox" Height="30" IsReadOnly="False"
-                         AutomationProperties.Name="Search passwords"/>
+                <TextBox x:Name="SearchBox" Height="30" IsReadOnly="False"/>
                 <TextBlock Text="Search passwords..." Foreground="Gray" Margin="7,0"
                            VerticalAlignment="Center" IsHitTestVisible="False">
                     <TextBlock.Style>
@@ -65,13 +65,25 @@
                 </TextBlock>
             </Grid>
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <!--Ovaj MDL2 "font" u sebi ima slike kao karaktere, korisno da ne bi moralo slike da se dodaju-->
                 <Button DockPanel.Dock="Right" Content="&#xE713;" FontFamily="Segoe MDL2 Assets"
                         FontSize="18" Width="40" Height="30" Margin="8,0,0,0"
-                        ToolTip="Manage categories" AutomationProperties.Name="Manage categories"
+                        ToolTip="Manage categories"
                         Command="{Binding ManageCategoriesCommand}"/>
-                <ComboBox Height="30" VerticalContentAlignment="Center" SelectedIndex="0"
-                          AutomationProperties.Name="Filter by category">
-                    <ComboBoxItem Content="All Categories"/>
+                <ComboBox Height="30" VerticalContentAlignment="Center"
+                          SelectedIndex="{Binding SelectedCategoryIndex}">
+                    <ComboBox.Resources>
+                        <CollectionViewSource x:Key="CategoriesView" Source="{Binding CategoryCB}"/>
+                        <DataTemplate DataType="{x:Type model:Category}">
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.Resources>
+                    <ComboBox.ItemsSource>
+                        <CompositeCollection>
+                            <ComboBoxItem Content="All Categories"/>
+                            <CollectionContainer Collection="{Binding Source={StaticResource CategoriesView}}"/>
+                        </CompositeCollection>
+                    </ComboBox.ItemsSource>
                 </ComboBox>
             </DockPanel>
             <UniformGrid DockPanel.Dock="Bottom" Columns="3" Margin="-4,12,-4,0">
@@ -79,7 +91,7 @@
                 <Button Content="Edit" Margin="4,0"/>
                 <Button Content="Delete" Margin="4,0"/>
             </UniformGrid>
-            <ListBox DisplayMemberPath="EntryName" AutomationProperties.Name="Saved passwords"
+            <ListBox DisplayMemberPath="EntryName"
                      ScrollViewer.VerticalScrollBarVisibility="Auto"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListBox.ItemContainerStyle>

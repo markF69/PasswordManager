@@ -7,7 +7,7 @@ namespace PasswordManager.Service
 {
     internal class Helper
     {
-        // klasa drzi zajednicke metode za login/register
+        // login/reg
         public static bool PassCheck(string? password)
         {
             if (password == null || password.Length < 8 || password.Length > 32)
@@ -45,5 +45,20 @@ namespace PasswordManager.Service
         {
             return !string.IsNullOrWhiteSpace(username);
         }
+
+        // manager - category
+        public static bool CategoryNotNull(string? name)
+        {
+            return !string.IsNullOrWhiteSpace(name);
+        }
+        public static bool CategoryNameLengthCheck(string name)
+        {
+            return name.Length <= 32;
+        }
+        public static bool CategoryExistsCheck(string name, PasswordManagerDbContext db)
+        {
+            return db.CategoriesTable.Any(category => category.Name == name);
+        }
+
     }
 }
