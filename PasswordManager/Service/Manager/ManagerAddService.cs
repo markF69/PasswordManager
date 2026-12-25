@@ -1,19 +1,29 @@
-﻿using PasswordManager.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using PasswordManager.Data;
 using PasswordManager.Model;
+using SQLitePCL;
 
 namespace PasswordManager.Service
 {
     internal class ManagerAddService
     {
-        public static List<Category> GetCategories()
+        // -----------------------
+        private readonly IDbContextFactory<PasswordManagerDbContext> _contextFactory;
+
+        public ManagerAddService(IDbContextFactory<PasswordManagerDbContext> contextFactory)
         {
-            using var db = new PasswordManagerDbContext();
+            _contextFactory = contextFactory;
+        }
+        // -----------------------
+        public List<Category> GetCategories()
+        {
+            using var db = _contextFactory.CreateDbContext();
             return db.CategoriesTable.ToList();
         }
 
-        public static (bool Result, string Message) AddCategory(string name)
+        public (bool Result, string Message) AddCategory(string name)
         {
-            using var db = new PasswordManagerDbContext();
+            using var db = _contextFactory.CreateDbContext();
 
             if (!Helper.CategoryNotNull(name))
             {

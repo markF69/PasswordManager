@@ -7,6 +7,8 @@ namespace PasswordManager.ViewModel
 {
     public class RegistrationViewModel : INotifyPropertyChanged
     {
+        private readonly RegistrationService _registrationService;
+
         private string username = "";
         private string password = "";
 
@@ -40,12 +42,13 @@ namespace PasswordManager.ViewModel
 
         public RegistrationViewModel()
         {
+            _registrationService = new RegistrationService(App.GetContextFactory());
             RegisterCommand = new RelayCommand(parameter => Registration(Username, (PasswordBox)parameter));
         }
 
         private void Registration(string username, PasswordBox passwordBox)
         {
-            var (result, message) = RegistrationService.Register(username, passwordBox.Password);
+            var (result, message) = _registrationService.Register(username, passwordBox.Password);
             if (result == true) {
                 System.Windows.MessageBox.Show("Registration successful");
                 System.Windows.Window.GetWindow(passwordBox)?.Close(); 

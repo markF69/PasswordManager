@@ -11,17 +11,22 @@ namespace PasswordManager.Data
 
         public string DbPath { get; }
 
-        public PasswordManagerDbContext()
+        //public PasswordManagerDbContext()
+        //{
+        //    var folder = Environment.SpecialFolder.MyDocuments;
+        //    var path = Environment.GetFolderPath(folder);
+        //    DbPath = System.IO.Path.Join(path, "PasswordManager.db");
+        //}
+
+        public PasswordManagerDbContext(DbContextOptions<PasswordManagerDbContext> options)
+            : base(options)
         {
-            var folder = Environment.SpecialFolder.MyDocuments;
-            var path = Environment.GetFolderPath(folder);
-            DbPath = System.IO.Path.Join(path, "PasswordManager.db");
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlite($"Data Source={DbPath}");
-        }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlite($"Data Source={DbPath}");
+        //}
 
     }
 }

@@ -1,17 +1,26 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using PasswordManager.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows.Media;
 
 namespace PasswordManager.Service
 {
     internal class RegistrationService
     {
-        public static (bool Result, string? Error) Register(string username, string password)
+        private readonly IDbContextFactory<PasswordManagerDbContext> _contextFactory;
+
+        public RegistrationService(IDbContextFactory<PasswordManagerDbContext> contextFactory)
         {
-            using var db = new PasswordManagerDbContext();
+            _contextFactory = contextFactory;
+        }
+        public (bool Result, string? Error) Register(string username, string password)
+        {
+            //using var db = new PasswordManagerDbContext();
+            using var db = _contextFactory.CreateDbContext();
             // password check -> dal postoji check -> registracija
             if (!Helper.PassCheck(password)) {
                 return (false, "Password does not fulfill all requirements");

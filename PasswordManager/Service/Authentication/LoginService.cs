@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using PasswordManager.Data;
 using System;
 using System.CodeDom;
@@ -9,9 +10,16 @@ namespace PasswordManager.Service
 {
     internal class LoginService
     {
-        public static (bool Result, string? Error) Login(string username, string password)
+        private readonly IDbContextFactory<PasswordManagerDbContext> _contextFactory;
+
+        public LoginService(IDbContextFactory<PasswordManagerDbContext> contextFactory)
         {
-            using var db = new PasswordManagerDbContext();
+            _contextFactory = contextFactory;
+        }
+        public (bool Result, string? Error) Login(string username, string password)
+        {
+            //using var db = new PasswordManagerDbContext();
+            using var db = _contextFactory.CreateDbContext();
             // check -> postoji -> login
             if (!Helper.PassCheck(password))
             {

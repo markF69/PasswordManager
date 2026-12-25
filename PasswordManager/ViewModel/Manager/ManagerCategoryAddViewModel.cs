@@ -7,6 +7,8 @@ namespace PasswordManager.ViewModel.Manager
 {
     internal class ManagerCategoryAddViewModel : INotifyPropertyChanged
     {
+        private readonly ManagerAddService _managerAddService;
+
         private string name = "";
 
         public string Name
@@ -26,12 +28,13 @@ namespace PasswordManager.ViewModel.Manager
 
         public ManagerCategoryAddViewModel()
         {
+            _managerAddService = new ManagerAddService(App.GetContextFactory());
             ContinueCommand = new RelayCommand(parameter => AddCategory(Name, (Window)parameter!));
         }
 
         private void AddCategory(string name, Window window)
         {
-            var (result, message) = ManagerAddService.AddCategory(name);
+            var (result, message) = _managerAddService.AddCategory(name);
             MessageBox.Show(message);
 
             if (result == true)

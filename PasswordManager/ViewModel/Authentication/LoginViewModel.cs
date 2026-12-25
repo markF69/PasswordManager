@@ -8,6 +8,8 @@ namespace PasswordManager.ViewModel
 {
     internal class LoginViewModel : INotifyPropertyChanged
     {
+        private readonly LoginService _loginService;
+
         private string username = "";
         private string password = "";
 
@@ -41,12 +43,13 @@ namespace PasswordManager.ViewModel
 
         public LoginViewModel()
         {
+            _loginService = new LoginService(App.GetContextFactory());
             LoginCommand = new RelayCommand(parameter => Login(Username, (PasswordBox)parameter));
         }
 
         private void Login(string username, PasswordBox passwordBox)
         {
-            var (result, message) = LoginService.Login(username, passwordBox.Password);
+            var (result, message) = _loginService.Login(username, passwordBox.Password);
             MessageBox.Show(message);
 
             if (result == false)

@@ -9,6 +9,8 @@ namespace PasswordManager.ViewModel
 {
     internal class ManagerViewModel : INotifyPropertyChanged
     {
+        private readonly ManagerAddService _managerAddService;
+
         private int selectedCategoryIndex;
 
         public int SelectedCategoryIndex
@@ -29,13 +31,14 @@ namespace PasswordManager.ViewModel
 
         public ManagerViewModel()
         {
+            _managerAddService = new ManagerAddService(App.GetContextFactory());
             ManageCategoriesCommand = new RelayCommand(ManageCategories);
             LoadCategories();
         }
 
         private void LoadCategories()
         {
-            var categories = ManagerAddService.GetCategories();
+            var categories = _managerAddService.GetCategories();
 
             CategoryCB.Clear();
             foreach (var category in categories)
